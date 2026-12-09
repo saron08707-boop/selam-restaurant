@@ -1,4 +1,4 @@
-// Selam Restaurant — small interactions only
+// Abyssinia Grocery & Ethiopian Food — small interactions only
 
 const header = document.getElementById('siteHeader');
 const toggle = document.getElementById('navToggle');
@@ -24,15 +24,25 @@ if (toggle && nav) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 860) setOpen(false);
+    if (window.innerWidth > 880) setOpen(false);
   });
 }
 
-// subtle shadow once the page scrolls under the header
+// shadow once the page scrolls under the header
 if (header) {
   const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 8);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+}
+
+// mark today's hours
+const hoursList = document.getElementById('hoursList');
+if (hoursList) {
+  const today = new Date().getDay();
+  hoursList.querySelectorAll('li[data-days]').forEach((row) => {
+    const days = row.dataset.days.split(',').map(Number);
+    if (days.includes(today)) row.classList.add('is-today');
+  });
 }
 
 // gentle reveal on scroll
